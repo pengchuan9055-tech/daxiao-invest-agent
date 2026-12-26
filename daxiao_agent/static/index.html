@@ -49,7 +49,7 @@
         </div>
         <div class="kb-mini" id="kbMiniStat">原著知识库加载中…</div>
         <button class="btn-theme" id="themeToggleBtn">切换浅色主题</button>
-        <div class="disclaimer-mini">仅限余钱投资 · 远离杠杆<br/>分析仅供参考，不构成投资建议</div>
+        <div class="disclaimer-mini">仅限余钱投资 · 远离杠杆<br/>分析仅供参考，不构成投资建议<br/><button type="button" class="btn-link-mini" id="openDisclaimerBtn">查看完整免责声明</button></div>
       </div>
     </aside>
 
@@ -454,6 +454,32 @@
           <div id="frameworkContainer"></div>
         </div>
       </section>
+    </div>
+  </div>
+
+  <!-- 首次启动免责声明弹窗 -->
+  <div class="modal-backdrop hidden" id="disclaimerModal" role="dialog" aria-modal="true" aria-labelledby="disclaimerModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="disclaimerModalTitle">⚠️ 重要免责声明与风险提示</h2>
+      </div>
+      <div class="modal-body">
+        <p class="modal-lead">在使用 <strong>「大霄智投」</strong> 之前，请认真阅读并确认以下条款：</p>
+        <ul class="disclaimer-list">
+          <li><strong>非投资建议</strong>：本软件仅为个人价值投资理念学习与公开数据分析工具，不具备证券投资咨询执业资格。所有温度计、评分、买卖参考价位与智能体回答<strong>均不构成任何投资建议或收益承诺</strong>。</li>
+          <li><strong>非官方关联</strong>：本项目与李大霄先生本人、英大证券或出版社无任何官方授权、合作或背书关系；软件不包含任何受版权保护的原著全文或扫描文件。</li>
+          <li><strong>市场风险自负</strong>：股市有风险，入市需谨慎。请坚持<strong>余钱投资、理性投资、价值投资，远离杠杆与衍生品</strong>；一切决策及盈亏由使用者自行承担。</li>
+          <li><strong>数据与 AI 局限性</strong>：公开行情、估值、国债、分红及资讯可能存在延迟或误差；接入大模型生成的内容可能存在不准确或“幻觉”，请以官方公告及券商终端为准。</li>
+          <li><strong>严禁违规用途</strong>：仅限个人学习与开源技术交流，严禁用于收费荐股、代客理财或其他违法违规用途。</li>
+        </ul>
+        <label class="checkbox-label modal-ack-label">
+          <input type="checkbox" id="ackDisclaimerChk" />
+          我已完整阅读并理解上述免责声明，同意自担投资风险。
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary" id="confirmDisclaimerBtn" disabled>我已阅读并同意以上免责声明</button>
+      </div>
     </div>
   </div>
 

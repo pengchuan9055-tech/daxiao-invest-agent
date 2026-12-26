@@ -2,9 +2,10 @@
 
 基于《李大霄投资战略（第三版）》核心思想构建的本地智能体软件（**桌面窗口 + Web 浏览器双模式**），支持实时联网获取 A股 / 港股 / 美股行情、10年期国债收益率、股债差（ERP）、前复权日 K 线、上市公司分红与公告、7×24 财经快讯与关键词新闻，辅助选股、筛选 ETF 与制定分批买卖纪律。
 
-> ⚠️ **版权与合规说明**
-> - 本仓库**仅包含软件源代码与框架内置的方法论图谱**，**不包含**受版权保护的原著电子书全文、扫描图片或任何个人密钥/持仓数据。
-> - 本软件所有分析结果均基于价值投资理念学习与公开联网数据生成，**仅供参考，不构成具体投资建议**。请坚持余钱投资、理性投资、价值投资，远离杠杆。
+> ⚠️ **重要免责声明与版权提示**
+> - **非投资建议**：本软件仅为个人学习与数据分析工具，**不构成任何证券买卖建议或收益承诺**；市场有风险，投资需谨慎，盈亏自负。完整条款请阅读 **[DISCLAIMER.md](./DISCLAIMER.md)**。
+> - **非官方关联 & 版权声明**：本项目与李大霄先生本人、英大证券及出版社无任何官方授权或背书关系；本仓库**不包含**受版权保护的原著电子书全文、扫描图片或任何个人密钥/持仓数据。
+> - 请始终坚持：**余钱投资、理性投资、价值投资，远离杠杆与衍生品**。
 
 ---
 
@@ -35,8 +36,16 @@
 
 ## 🚀 快速启动
 
-### 1. 安装环境（Python 3.10+）
+### 1. 获取源码与安装环境（Python 3.10+）
 
+- **方式 A（推荐）**：前往 [GitHub Releases](https://github.com/pengchuan9055-tech/daxiao-invest-agent/releases/tag/v1.0.0) 下载 `daxiao-invest-agent-v1.0.0.zip` 并解压；
+- **方式 B**：克隆仓库：
+  ```bash
+  git clone https://github.com/pengchuan9055-tech/daxiao-invest-agent.git
+  cd daxiao-invest-agent
+  ```
+
+安装依赖：
 ```bash
 pip install -r daxiao_agent/requirements.txt
 ```
@@ -69,6 +78,7 @@ pip install -r daxiao_agent/requirements.txt
 
 ```text
 ├── 启动大霄智投.bat               # Windows 一键启动脚本
+├── DISCLAIMER.md                  # 完整免责声明与风险提示
 ├── README.md
 ├── .gitignore
 └── daxiao_agent/

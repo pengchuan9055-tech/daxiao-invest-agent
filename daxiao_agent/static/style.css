@@ -326,6 +326,41 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); }
   position: fixed; right: 24px; bottom: 24px; background: var(--bg-elev); color: var(--text);
   border: 1px solid var(--accent); padding: 10px 18px; border-radius: 9px; box-shadow: var(--shadow); z-index: 999; font-size: 13px;
 }
+
+/* 免责声明链接与弹窗 */
+.btn-link-mini {
+  background: none; border: none; color: var(--accent); font-size: 11px; cursor: pointer;
+  text-decoration: underline; margin-top: 3px; padding: 0; font-family: inherit;
+}
+.btn-link-mini:hover { opacity: 0.85; }
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(6, 10, 20, 0.72); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 1000;
+}
+.modal-box {
+  width: 100%; max-width: 580px; background: var(--bg-card); border: 1px solid var(--accent);
+  border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; animation: modalIn 0.18s ease-out;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-header {
+  padding: 16px 20px; background: var(--bg-elev); border-bottom: 1px solid var(--border);
+}
+.modal-header h2 { font-size: 17px; color: var(--accent); font-weight: 700; }
+.modal-body { padding: 16px 20px; font-size: 13px; line-height: 1.65; max-height: 62vh; overflow-y: auto; }
+.modal-lead { margin-bottom: 10px; color: var(--text); }
+.disclaimer-list { margin-left: 18px; display: flex; flex-direction: column; gap: 8px; color: var(--text-muted); }
+.disclaimer-list strong { color: var(--text); }
+.modal-ack-label {
+  margin-top: 14px; padding: 10px 12px; background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: 8px; width: 100%; font-weight: 600;
+}
+.modal-footer {
+  padding: 12px 20px; background: var(--bg-elev); border-top: 1px solid var(--border);
+  display: flex; justify-content: flex-end; gap: 10px;
+}
 .hidden { display: none !important; }
 
 /* 响应式 */

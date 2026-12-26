@@ -1043,10 +1043,51 @@
     });
   }
 
+  function openDisclaimerModal(forceShow = false) {
+    const modal = $("#disclaimerModal");
+    const chk = $("#ackDisclaimerChk");
+    const btn = $("#confirmDisclaimerBtn");
+    if (!modal) return;
+    if (forceShow) {
+      chk.checked = true;
+      btn.disabled = false;
+    } else {
+      chk.checked = false;
+      btn.disabled = true;
+    }
+    modal.classList.remove("hidden");
+  }
+
+  async function checkDisclaimerAck() {
+    if (localStorage.getItem("daxiao_disclaimer_ack") === "1") return;
+    const d = await api("/api/settings");
+    if (d && d.settings && d.settings.disclaimer_ack) {
+      localStorage.setItem("daxiao_disclaimer_ack", "1");
+      return;
+    }
+    openDisclaimerModal(false);
+  }
+
   // 启动
   initTheme();
   bindEvents();
+  // 免责声明弹窗交互
+  $("#openDisclaimerBtn")?.addEventListener("click", () => openDisclaimerModal(true));
+  $("#ackDisclaimerChk")?.addEventListener("change", (e) => {
+    $("#confirmDisclaimerBtn").disabled = !e.target.checked;
+  });
+  $("#confirmDisclaimerBtn")?.addEventListener("click", async () => {
+    localStorage.setItem("daxiao_disclaimer_ack", "1");
+    $("#disclaimerModal").classList.add("hidden");
+    await api("/api/settings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ disclaimer_ack: true }),
+    });
+    toast("已确认免责声明，祝您理性投资");
+  });
   loadHealth();
+  checkDisclaimerAck();
   loadChatHistory();
   loadOverview(false);
   // 每 60 秒自动静默刷新顶部行情
