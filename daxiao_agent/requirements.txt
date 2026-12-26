@@ -1,0 +1,6 @@
+starlette>=0.38
+uvicorn>=0.30
+requests>=2.31
+openai>=1.40
+pywebview>=5.0
+python-multipart>=0.0.9

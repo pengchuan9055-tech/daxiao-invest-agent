@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大霄智投 · 价值投资实时智能体</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 左侧导航栏 -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">霄</div>
+        <div class="brand-text">
+          <div class="brand-title">大霄智投</div>
+          <div class="brand-sub">做好人 · 买好股 · 得好报</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="chat">
+          <span class="nav-icon">💬</span><span>智囊对话</span>
+        </button>
+        <button class="nav-item" data-view="market">
+          <span class="nav-icon">🌡️</span><span>大势风向标</span>
+        </button>
+        <button class="nav-item" data-view="stocks">
+          <span class="nav-icon">🏆</span><span>好股优选</span>
+        </button>
+        <button class="nav-item" data-view="etfs">
+          <span class="nav-icon">📦</span><span>ETF 指南</span>
+        </button>
+        <button class="nav-item" data-view="analyze">
+          <span class="nav-icon">🎯</span><span>诊股与买卖</span>
+        </button>
+        <button class="nav-item" data-view="portfolio">
+          <span class="nav-icon">🧾</span><span>持仓体检</span>
+        </button>
+        <button class="nav-item" data-view="knowledge">
+          <span class="nav-icon">📚</span><span>知识库与设置</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mode-pill" id="engineStatusPill">
+          <span class="dot"></span>
+          <span id="engineStatusText">内置实时量化引擎</span>
+        </div>
+        <div class="kb-mini" id="kbMiniStat">原著知识库加载中…</div>
+        <button class="btn-theme" id="themeToggleBtn">切换浅色主题</button>
+        <div class="disclaimer-mini">仅限余钱投资 · 远离杠杆<br/>分析仅供参考，不构成投资建议</div>
+      </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <div class="main-area">
+      <!-- 顶部实时行情条 -->
+      <header class="ticker-bar">
+        <div class="ticker-items" id="tickerItems">
+          <span class="ticker-loading">正在联网同步实时行情与股债差…</span>
+        </div>
+        <div class="ticker-actions">
+          <span class="ticker-time" id="tickerTime">--:--:--</span>
+          <button class="btn-icon" id="refreshAllBtn" title="刷新实时数据">⟳ 刷新</button>
+        </div>
+      </header>
+
+      <!-- 视图 1：智囊对话 -->
+      <section class="view active" id="view-chat">
+        <div class="chat-layout">
+          <div class="chat-header">
+            <div>
+              <h1>大霄智投 · 实时智能体</h1>
+              <p class="subtitle">深度学习《李大霄投资战略（第三版）》，实时联网查行情、算股债差、排雷黑五类、生成买卖计划</p>
+            </div>
+            <button class="btn-secondary btn-sm" id="clearChatBtn">清空对话</button>
+          </div>
+
+          <div class="chat-prompts">
+            <button class="chip" data-prompt="今天大盘温度多少？现在适合买还是卖？">今天大盘温度与操作建议</button>
+            <button class="chip" data-prompt="帮我推荐目前股息率高、估值低的核心蓝筹好股">筛选低估高息蓝筹好股</button>
+            <button class="chip" data-prompt="按散户六步骤，目前哪些宽基和红利ETF最值得定投？">ETF 优选与定投建议</button>
+            <button class="chip" data-prompt="分析 601398 工商银行，给出买入和卖出价位计划">诊断工商银行买卖点</button>
+            <button class="chip" data-prompt="分析 510300 沪深300ETF 现在能不能定投？">诊断沪深300ETF</button>
+            <button class="chip" data-prompt="查一下最新关于汇金、社保基金和李大霄的财经新闻">最新政策与李大霄资讯</button>
+            <button class="chip" data-prompt="帮我做一次个人持仓体检">我的持仓体检</button>
+            <button class="chip" data-prompt="什么是摘熟苹果和摘荔枝？怎么把握卖出时机？">摘熟苹果与摘荔枝</button>
+          </div>
+
+          <div class="chat-messages" id="chatMessages"></div>
+
+          <form class="chat-input-bar" id="chatForm">
+            <textarea id="chatInput" rows="2" placeholder="输入问题，例如：「帮我分析 600900 长江电力 成本28」「现在适合定投红利ETF吗？」（Enter 发送，Shift+Enter 换行）"></textarea>
+            <button type="submit" class="btn-primary" id="chatSendBtn">发送</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 视图 2：大势风向标 -->
+      <section class="view" id="view-market">
+        <div class="page-header">
+          <div>
+            <h1>大势温度计与四大风向标</h1>
+            <p class="subtitle">综合上证点位历史坐标、沪深300估值、10年期国债股债差(ERP)、中石油估值与宽基ETF放量信号</p>
+          </div>
+          <span class="badge-live" id="marketUpdatedAt">实时数据</span>
+        </div>
+
+        <div class="market-top-grid">
+          <div class="card gauge-card">
+            <div class="card-title">大霄大势温度计</div>
+            <div class="gauge-wrap" id="tempGauge"></div>
+            <div class="regime-banner" id="regimeBanner">加载中…</div>
+            <div class="regime-quote" id="regimeQuote"></div>
+          </div>
+
+          <div class="card metrics-card">
+            <div class="card-title">核心估值与股债差锚（ERP）</div>
+            <div class="metric-grid" id="coreMetricsGrid"></div>
+            <div class="card-subtitle">上证历史大底 / 3000地平线 / 历史大顶坐标轴</div>
+            <div class="history-axis" id="historyAxis"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">股市四大风向标实时监测</div>
+          <div class="windvane-grid" id="windvaneGrid"></div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-title">跨市场联动（A股 / 港股 / 美股 / 汇率）</div>
+            <div id="crossMarketTable"></div>
+          </div>
+          <div class="card">
+            <div class="card-title-row">
+              <div class="card-title">实时财经快讯与政策搜索</div>
+              <div class="inline-search">
+                <input type="text" id="newsSearchInput" placeholder="搜关键词：李大霄 / 汇金 / 国九条" />
+                <button class="btn-secondary btn-sm" id="newsSearchBtn">搜索</button>
+              </div>
+            </div>
+            <div class="news-list" id="marketNewsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 视图 3：好股优选 -->
+      <section class="view" id="view-stocks">
+        <div class="page-header">
+          <div>
+            <h1>好股优选 · 40只核心蓝筹实时评分榜</h1>
+            <p class="subtitle">基于六维模型：估值安全边际(25) + 高股息与套利(25) + 蓝筹龙头(15) + 黑五类排雷(15) + 位置年线(10) + 耐心资本(10)</p>
+          </div>
+          <span class="badge-live" id="stocksBenchmark">10Y国债基准加载中</span>
+        </div>
+
+        <div class="filter-bar card">
+          <div class="filter-group">
+            <label>行业筛选</label>
+            <select id="stockSectorFilter"></select>
+          </div>
+          <div class="filter-group">
+            <label>最低股息率(%)</label>
+            <input type="number" id="stockMinDivFilter" value="0" step="0.5" min="0" max="15" />
+          </div>
+          <label class="checkbox-label">
+            <input type="checkbox" id="stockUndervaluedOnly" />
+            仅看低PE高息 / 破净
+          </label>
+          <button class="btn-primary btn-sm" id="stockFilterBtn">实时筛选</button>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>排名</th>
+                  <th>股票 / 标签</th>
+                  <th>行业</th>
+                  <th class="num">现价</th>
+                  <th class="num">涨跌%</th>
+                  <th class="num">PE(TTM)</th>
+                  <th class="num">PB</th>
+                  <th class="num">股息率%</th>
+                  <th class="num">市值(亿)</th>
+                  <th class="num">总分</th>
+                  <th>李大霄评级</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="stocksTableBody">
+                <tr><td colspan="12" class="table-empty">正在实时拉取40只核心蓝筹行情…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 视图 4：ETF 指南 -->
+      <section class="view" id="view-etfs">
+        <div class="page-header">
+          <div>
+            <h1>ETF 指南 · 散户六步骤进阶配置</h1>
+            <p class="subtitle">货币基金 → 债券基金 → 混合基金 → <strong>指数ETF</strong> → 股票基金 → 蓝筹股（严禁跳级，关注宽基放量信号）</p>
+          </div>
+        </div>
+
+        <div class="step-strip" id="sixStepsStrip"></div>
+
+        <div class="filter-bar card">
+          <div class="filter-group">
+            <label>配置分组</label>
+            <select id="etfGroupFilter"></select>
+          </div>
+          <button class="btn-primary btn-sm" id="etfRefreshBtn">刷新 ETF 行情与量比</button>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ETF 名称 / 定位</th>
+                  <th>分组</th>
+                  <th class="num">现价</th>
+                  <th class="num">涨跌%</th>
+                  <th class="num">对应指数PE</th>
+                  <th class="num">52周分位</th>
+                  <th class="num">量比</th>
+                  <th>位置信号</th>
+                  <th>操作评级</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="etfsTableBody">
+                <tr><td colspan="10" class="table-empty">正在实时拉取 ETF K线与量比…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 视图 5：个股/ETF 诊股与买卖指导 -->
+      <section class="view" id="view-analyze">
+        <div class="page-header">
+          <div>
+            <h1>个股 / ETF 深度诊股与买卖计划</h1>
+            <p class="subtitle">输入任意 A股/ETF 代码或简称，实时生成 K线年线图、黑五类排雷、3档金字塔买入价位与3档摘熟苹果止盈价位</p>
+          </div>
+        </div>
+
+        <div class="card analyze-search-card">
+          <div class="analyze-form">
+            <div class="autocomplete-wrap">
+              <input type="text" id="analyzeQuery" placeholder="代码或名称，如 601398、工商银行、510300、茅台" autocomplete="off" />
+              <div class="autocomplete-list hidden" id="searchSuggestList"></div>
+            </div>
+            <input type="number" id="analyzeCost" placeholder="可选：持仓成本价" step="0.001" />
+            <input type="number" id="analyzeShares" placeholder="可选：持仓股数" step="100" />
+            <button class="btn-primary" id="analyzeBtn">立即诊股</button>
+          </div>
+          <div class="quick-syms">
+            <span>常用：</span>
+            <button class="link-chip" data-sym="601398">工商银行</button>
+            <button class="link-chip" data-sym="601857">中国石油</button>
+            <button class="link-chip" data-sym="600900">长江电力</button>
+            <button class="link-chip" data-sym="601088">中国神华</button>
+            <button class="link-chip" data-sym="600519">贵州茅台</button>
+            <button class="link-chip" data-sym="510300">沪深300ETF</button>
+            <button class="link-chip" data-sym="510880">红利ETF</button>
+            <button class="link-chip" data-sym="512890">红利低波ETF</button>
+            <button class="link-chip" data-sym="159920">恒生ETF</button>
+          </div>
+        </div>
+
+        <div id="analyzeResultWrap">
+          <div class="card empty-state">请输入或点击上方任意股票/ETF，立即进行实时联网诊断与买卖指导。</div>
+        </div>
+      </section>
+
+      <!-- 视图 6：持仓体检 -->
+      <section class="view" id="view-portfolio">
+        <div class="page-header">
+          <div>
+            <h1>持仓体检与余钱投资纪律</h1>
+            <p class="subtitle">严格执行“余钱投资、分散持仓、不加杠杆、按步骤进阶”，实时核算浮盈亏与每笔标的买卖提醒</p>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-title">余钱档案与散户六步骤自测</div>
+            <form id="profileForm" class="form-stack">
+              <div class="form-row">
+                <label>总余钱预算（元）</label>
+                <input type="number" id="profBudget" step="1000" min="0" />
+              </div>
+              <div class="form-row">
+                <label>当前散户六步骤等级</label>
+                <select id="profStep">
+                  <option value="1">第1步：货币型基金</option>
+                  <option value="2">第2步：债券型基金</option>
+                  <option value="3">第3步：混合型基金</option>
+                  <option value="4">第4步：指数型基金（ETF）</option>
+                  <option value="5">第5步：股票型基金</option>
+                  <option value="6">第6步：蓝筹股（已毕业）</option>
+                </select>
+              </div>
+              <label class="checkbox-label">
+                <input type="checkbox" id="profNoLev" /> 我确认只用30~50年无安排的余钱，绝不使用杠杆/融资融券
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="profFamily" /> 我已征得家人同意，净值波动在家庭承受范围内
+              </label>
+              <button type="submit" class="btn-primary btn-sm">保存余钱档案</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-title">录入 / 更新持仓</div>
+            <form id="holdingForm" class="form-stack">
+              <div class="form-row">
+                <label>代码或名称</label>
+                <input type="text" id="holdCode" placeholder="如 601398 或 510300" required />
+              </div>
+              <div class="form-row-2">
+                <div class="form-row">
+                  <label>持仓成本价</label>
+                  <input type="number" id="holdCost" step="0.001" placeholder="留空按现价" />
+                </div>
+                <div class="form-row">
+                  <label>持股/份额数</label>
+                  <input type="number" id="holdShares" step="100" placeholder="如 1000" />
+                </div>
+              </div>
+              <div class="form-row">
+                <label>买入理由备注</label>
+                <input type="text" id="holdNote" placeholder="如：高股息底仓、长线定投" />
+              </div>
+              <button type="submit" class="btn-primary btn-sm">保存持仓</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">实时持仓总览与风险体检</div>
+          <div class="metric-grid" id="portfolioSummaryGrid"></div>
+          <div id="portfolioWarnings"></div>
+          <div class="table-scroll" style="margin-top: 12px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>标的</th>
+                  <th class="num">现价</th>
+                  <th class="num">成本</th>
+                  <th class="num">数量</th>
+                  <th class="num">市值(元)</th>
+                  <th class="num">盈亏(元 / %)</th>
+                  <th class="num">占余钱%</th>
+                  <th class="num">评分</th>
+                  <th>体检建议</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="portfolioTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 视图 7：知识库与模型设置 -->
+      <section class="view" id="view-knowledge">
+        <div class="page-header">
+          <div>
+            <h1>知识库持续学习 & 大模型设置</h1>
+            <p class="subtitle">完整收录《李大霄投资战略（第三版）》全文，支持导入新资料、一键联网学习最新观点、自由接入大模型 API</p>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <!-- 左：大模型配置 -->
+          <div class="card">
+            <div class="card-title">智能体大模型接入（可选 · 不配置也可正常使用）</div>
+            <p class="hint">未启用时自动使用「内置零配置实时量化引擎」。启用后支持 DeepSeek / 通义千问 / 智谱 / Kimi / OpenAI / Gemini / Ollama 本地模型进行多步联网工具调用。</p>
+            <form id="settingsForm" class="form-stack">
+              <label class="checkbox-label">
+                <input type="checkbox" id="setLlmEnabled" /> 启用外部大模型 Function Calling 模式
+              </label>
+              <div class="form-row">
+                <label>模型服务商预设</label>
+                <select id="setProvider"></select>
+              </div>
+              <div class="form-row">
+                <label>API Base URL</label>
+                <input type="text" id="setBaseUrl" placeholder="https://api.deepseek.com/v1" />
+              </div>
+              <div class="form-row">
+                <label>模型名称</label>
+                <input type="text" id="setModel" placeholder="deepseek-chat" />
+              </div>
+              <div class="form-row">
+                <label>API Key（本机加密存储不外传）</label>
+                <input type="password" id="setApiKey" placeholder="输入新 Key 或留空保持已存密钥" />
+              </div>
+              <div class="btn-row">
+                <button type="submit" class="btn-primary btn-sm">保存配置</button>
+                <button type="button" class="btn-secondary btn-sm" id="testLlmBtn">测试连通性</button>
+              </div>
+              <div class="inline-msg" id="settingsMsg"></div>
+            </form>
+          </div>
+
+          <!-- 右：增量学习 -->
+          <div class="card">
+            <div class="card-title">知识库统计与增量学习</div>
+            <div class="metric-grid" id="kbStatsGrid"></div>
+
+            <div class="sub-box">
+              <div class="sub-box-title">🌐 一键联网学习李大霄最新公开发言</div>
+              <div class="inline-search">
+                <input type="text" id="learnWebKeyword" value="李大霄" placeholder="关键词，如 李大霄 / 汇金" />
+                <button class="btn-primary btn-sm" id="learnWebBtn">联网抓取并学习</button>
+              </div>
+              <div class="inline-msg" id="learnWebMsg"></div>
+            </div>
+
+            <div class="sub-box">
+              <div class="sub-box-title">📄 上传新资料学习（.txt / .md / .docx）</div>
+              <div class="inline-search">
+                <input type="file" id="kbUploadFile" accept=".txt,.md,.docx" />
+                <button class="btn-secondary btn-sm" id="kbUploadBtn">导入知识库</button>
+              </div>
+              <div class="inline-msg" id="kbUploadMsg"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <div class="card-title">原著全文语义检索</div>
+            <div class="inline-search">
+              <input type="text" id="kbSearchInput" placeholder="搜原著：高息牛、黑五类、摘熟苹果、15个条件…" />
+              <button class="btn-primary btn-sm" id="kbSearchBtn">检索原著</button>
+            </div>
+          </div>
+          <div id="kbSearchResults"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">李大霄核心思想图谱（精炼自第三版原著）</div>
+          <div id="frameworkContainer"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
